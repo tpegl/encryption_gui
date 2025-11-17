@@ -1,0 +1,39 @@
+[package]
+name = "rust-gui"
+version = "0.0.1"
+description = "A security/encryption app"
+authors = ["Vapourisation"]
+license = ""
+repository = ""
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "1.2", features = [] }
+
+[dependencies]
+tauri = { version = "1.2", features = ["clipboard-all", "dialog-all", "fs-all", "path-all", "protocol-asset", "shell-open", "window-close", "window-hide", "window-maximize", "window-minimize", "window-show", "window-start-dragging", "window-unmaximize", "window-unminimize"] }
+tauri-plugin-log = { git = "https://github.com/tauri-apps/plugins-workspace", branch = "dev" }
+rand = "0.8.5"
+orion = "0.17.4"
+bytes = "1.4.0"
+hex = "0.4.3"
+chrono = "0.4.24"
+image = "0.24.6"
+log = "0.4.17"
+bitvec = "1.0.1"
+serde = "1.0.160"
+little_exif = "0.1.1"
+
+[features]
+# this feature is used for production builds or when `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort" # Strip expensive panic clean-up logic
+codegen-units = 1 # Compile crates one after another so the compiler can optimize better
+lto = true # Enables link to optimizations
+opt-level = "s" # Optimize for binary size
+strip = true # Remove debug symbols
